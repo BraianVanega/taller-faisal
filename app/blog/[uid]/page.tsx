@@ -142,7 +142,7 @@ export default async function Post({ params }: PageProps<"/blog/[uid]">) {
           </section>
         )}
 
-        <aside className="mt-14 flex flex-col gap-4 bg-azul p-7 md:p-9">
+        <aside data-track-location="blog_cta" className="mt-14 flex flex-col gap-4 bg-azul p-7 md:p-9">
           <span className="font-display text-[32px] font-black uppercase italic leading-none md:text-[40px]">¿Querés que lo revisemos?</span>
           <p className="text-[17px] leading-relaxed text-[#eef3ff]">
             Escribinos por WhatsApp, contanos qué le pasa al auto y coordinamos. Te pasamos el presupuesto antes de empezar.

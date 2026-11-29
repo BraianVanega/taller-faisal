@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, Open_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { GoogleTagManager } from "@next/third-parties/google";
 import { PrismicPreview } from "@prismicio/next";
 import { repositoryName } from "@/prismicio";
 import { MotionProvider } from "@/components/ui/motion";
+import { AnalyticsClicks } from "@/components/analytics-clicks";
 import { site } from "@/data/site";
 import "./globals.css";
 
@@ -50,6 +52,9 @@ export const metadata: Metadata = {
   // verification: { google: "CODIGO" },
 };
 
+// GTM solo en producción. En producción el ID sale de NEXT_PUBLIC_GTM_ID (GTM-NK72SQP3).
+const gtmId = process.env.NODE_ENV === "production" ? process.env.NEXT_PUBLIC_GTM_ID : undefined;
+
 export const viewport: Viewport = {
   themeColor: "#0a0f1a",
 };
@@ -57,9 +62,11 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="es-AR" className={`${display.variable} ${sans.variable}`}>
+      {gtmId && <GoogleTagManager gtmId={gtmId} />}
       <body className="bg-fondo font-sans text-white antialiased">
         <MotionProvider>{children}</MotionProvider>
         <Analytics />
+        {gtmId && <AnalyticsClicks />}
       </body>
       <PrismicPreview repositoryName={repositoryName} />
     </html>

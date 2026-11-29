@@ -69,7 +69,7 @@ export function Header() {
   const cerrar = () => setAbierto(false);
 
   return (
-    <header className="sticky top-0 z-20 border-b border-linea bg-fondo/95 px-5 py-3 backdrop-blur md:px-12 md:py-4">
+    <header data-track-location="header" className="sticky top-0 z-20 border-b border-linea bg-fondo/95 px-5 py-3 backdrop-blur md:px-12 md:py-4">
       <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-6">
         <Marca />
 

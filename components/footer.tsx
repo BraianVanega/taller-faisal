@@ -24,7 +24,7 @@ export async function Footer() {
   "use cache"; // el pie se guarda ya armado; el año se renueva en cada publicación
   const anio = new Date().getFullYear();
   return (
-    <footer className="border-t border-linea bg-[#070b13] px-5 pb-28 pt-12 md:px-12 md:pb-[120px] md:pt-16">
+    <footer data-track-location="footer" className="border-t border-linea bg-[#070b13] px-5 pb-28 pt-12 md:px-12 md:pb-[120px] md:pt-16">
       <div className="mx-auto flex max-w-[1200px] flex-col gap-10">
         <div className="flex flex-wrap gap-8">
           <Columna titulo="TALLER">
