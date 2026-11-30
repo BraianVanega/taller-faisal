@@ -51,6 +51,13 @@ export function JsonLd() {
         },
       })),
     },
+    department: {
+      "@type": "AutoPartsStore",
+      name: "Repuestos Faisal",
+      url: "https://repuestos.tallerfaisal.com.ar",
+      telephone: site.telefono,
+      sameAs: [site.redes.instagramRepuestos],
+    },
     sameAs: [site.redes.instagramTaller, site.redes.googleMaps],
   };
   return <JsonLdScript datos={datos} />;

@@ -14,7 +14,8 @@ export const metadata: Metadata = {
   title: titulo,
   description: descripcion,
   alternates: { canonical: "/blog" },
-  openGraph: { type: "website", locale: "es_AR", url: `${site.url}/blog`, siteName: site.nombre, title: titulo, description: descripcion },
+  openGraph: { type: "website", locale: "es_AR", url: `${site.url}/blog`, siteName: site.nombre, title: titulo, description: descripcion,
+    images: [{ url: "/fotos/portada.jpg", alt: "Centro de Servicio Faisal, taller mecánico en Mar del Plata" }] },
 };
 
 export default async function Blog() {

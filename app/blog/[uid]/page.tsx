@@ -26,7 +26,6 @@ export async function generateMetadata({ params }: PageProps<"/blog/[uid]">): Pr
 
   const titulo = post.data.meta_title || asText(post.data.title);
   const descripcion = post.data.meta_description || post.data.excerpt || undefined;
-  const imagen = isFilled.image(post.data.meta_image) ? post.data.meta_image : post.data.cover;
 
   return {
     title: titulo,
@@ -41,7 +40,6 @@ export async function generateMetadata({ params }: PageProps<"/blog/[uid]">): Pr
       description: descripcion,
       publishedTime: post.first_publication_date,
       modifiedTime: post.last_publication_date,
-      images: isFilled.image(imagen) ? [{ url: imagen.url, alt: imagen.alt ?? "" }] : undefined,
     },
   };
 }
@@ -66,7 +64,7 @@ export default async function Post({ params }: PageProps<"/blog/[uid]">) {
       "@type": "BlogPosting",
       headline: titulo,
       description: post.data.meta_description || post.data.excerpt || undefined,
-      image: isFilled.image(post.data.cover) ? post.data.cover.url : undefined,
+      image: isFilled.image(post.data.cover) ? post.data.cover.url : `${url}/opengraph-image`,
       datePublished: post.first_publication_date,
       dateModified: post.last_publication_date,
       inLanguage: "es-AR",

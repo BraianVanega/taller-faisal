@@ -1,6 +1,7 @@
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { JsonLd } from "@/components/json-ld";
+import { BlogInicio } from "@/components/sections/blog";
 import { Cierre } from "@/components/sections/cierre";
 import { ComoTrabajamos } from "@/components/sections/como-trabajamos";
 import { Inicio } from "@/components/sections/inicio";
@@ -28,6 +29,7 @@ export default function Home() {
         <Resenas />
         <Repuestos />
         <MiGarage />
+        <BlogInicio />
         <Ubicacion />
         <Cierre />
       </main>
